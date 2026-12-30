@@ -1,10 +1,21 @@
-# CHANGELOG
-
 # Changelog
 
 All notable changes to this project will be documented in this file.
 
 ## [Changes]
+
+### 4.2.0
+
+- Add `carouselV` (`CarouselView`) and `carouselVW` (`CarouselView.weighted`) snippets
+- Add `sliverListB` (`SliverList.builder`) and `sliverGridB` (`SliverGrid.builder`) snippets
+- Add `inheritedN` (`InheritedNotifier`) snippet
+- Add `statefulAnimW` (`StatefulWidget` with `SingleTickerProviderStateMixin` & `AnimationController`) snippet
+- Update `importAL` for Flutter's direct `l10n` code generation (replacing removed `package:flutter_gen`)
+- Update `inheritedW` to use `required super.child` and `maybeOf`/`of` helpers (resolving `overridden_fields`)
+- Update `mounted` to an async guard (`if (!mounted) return;`) instead of overriding `State.mounted`
+- Fix tab stops, syntax, and lint issues across `customPainter`, `customClipper`, `singleChildSV`, `streamBldr`, `orientationBldr`, `futureBldr`, `statefulBldr`, `toStr`, `tweenAnimationBuilder`, `valueListenableBuilder`, `f-test`, `f-group`, `f-testWidgets`, `reassemble`, `didUpdateW`, `gridViewC`, and `gridViewE`
+- Update `subj` description to reflect modern `rxdart` `BehaviorSubject`
+- Remove newsletter banner from `README.md`
 
 ### 4.1.0
 

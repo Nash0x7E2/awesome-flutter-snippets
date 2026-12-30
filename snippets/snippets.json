@@ -29,6 +29,38 @@
         ],
         "description": "Create a Stateful widget"
     },
+    "Stateful Widget with AnimationController": {
+        "prefix": "statefulAnimW",
+        "body": [
+            "class ${1:name} extends StatefulWidget {",
+            "  const ${1:name}({super.key});\n",
+            "  @override",
+            "  State<${1:name}> createState() => _${1:name}State();",
+            "}\n",
+            "class _${1:name}State extends State<${1:name}>",
+            "    with SingleTickerProviderStateMixin {",
+            "  late final AnimationController _controller;\n",
+            "  @override",
+            "  void initState() {",
+            "    super.initState();",
+            "    _controller = AnimationController(",
+            "      vsync: this,",
+            "      duration: const Duration(milliseconds: ${2:300}),",
+            "    );",
+            "  }\n",
+            "  @override",
+            "  void dispose() {",
+            "    _controller.dispose();",
+            "    super.dispose();",
+            "  }\n",
+            "  @override",
+            "  Widget build(BuildContext context) {",
+            "    return ${0:Container()};",
+            "  }",
+            "}"
+        ],
+        "description": "Creates a StatefulWidget with SingleTickerProviderStateMixin and an AnimationController lifecycle."
+    },
     "Build Method": {
         "prefix": "build",
         "body": [
@@ -39,31 +71,33 @@
         ],
         "description": "Describes the part of the user interface represented by this widget."
     },
-    "Custom Painter ": {
+    "Custom Painter": {
         "prefix": "customPainter",
         "body": [
-            "class ${0:name}Painter extends CustomPainter {",
+            "class ${1:name}Painter extends CustomPainter {",
             "",
             "  @override",
             "  void paint(Canvas canvas, Size size) {",
+            "    ${0:}",
             "  }",
             "",
             "  @override",
-            "  bool shouldRepaint(${0:name}Painter oldDelegate) => false;",
+            "  bool shouldRepaint(${1:name}Painter oldDelegate) => false;",
             "",
             "  @override",
-            "  bool shouldRebuildSemantics(${0:name}Painter oldDelegate) => false;",
+            "  bool shouldRebuildSemantics(${1:name}Painter oldDelegate) => false;",
             "}"
         ],
         "description": "Used for creating custom paint"
     },
-    "Custom Clipper ": {
+    "Custom Clipper": {
         "prefix": "customClipper",
         "body": [
-            "class ${0:name}Clipper extends CustomClipper<Path> {",
+            "class ${1:name}Clipper extends CustomClipper<Path> {",
             "",
             "  @override",
             "  Path getClip(Size size) {",
+            "    ${0:}",
             "  }",
             "",
             "  @override",
@@ -72,7 +106,7 @@
         ],
         "description": "Used for creating custom shapes"
     },
-    "InitState ": {
+    "InitState": {
         "prefix": "initS",
         "body": [
             "@override",
@@ -98,7 +132,7 @@
         "prefix": "reassemble",
         "body": [
             "@override",
-            "void reassemble(){",
+            "void reassemble() {",
             "  super.reassemble();",
             "  ${0:}",
             "}"
@@ -120,7 +154,7 @@
         "prefix": "didUpdateW",
         "body": [
             "@override",
-            "void didUpdateWidget (${1:Type} ${2:oldWidget}) {",
+            "void didUpdateWidget(${1:Type} ${2:oldWidget}) {",
             "  super.didUpdateWidget(${2:oldWidget});",
             "  ${0:}",
             "}"
@@ -137,7 +171,7 @@
             "  },",
             "),"
         ],
-        "description": "Creates a scrollable, linear array of widgets that are created on demand.Providing a non-null `itemCount` improves the ability of the [ListView] to estimate the maximum scroll extent."
+        "description": "Creates a scrollable, linear array of widgets that are created on demand. Providing a non-null `itemCount` improves the ability of the [ListView] to estimate the maximum scroll extent."
     },
     "ListView.Separated": {
         "prefix": "listViewS",
@@ -176,7 +210,7 @@
             "  crossAxisSpacing: ${1:1},",
             "  mainAxisSpacing: ${2:2},",
             "  crossAxisCount: ${3:2},",
-            "  children: <Widget> [",
+            "  children: <Widget>[",
             "    ${4:}",
             "  ],",
             "),"
@@ -187,8 +221,8 @@
         "prefix": "gridViewE",
         "body": [
             "GridView.extent(",
-            "  maxCrossAxisExtent:  ${1:2},",
-            "  children: <Widget> [",
+            "  maxCrossAxisExtent: ${1:2},",
+            "  children: <Widget>[",
             "    ${2:}",
             "  ],",
             "),"
@@ -206,6 +240,57 @@
         ],
         "description": "Creates a `ScrollView` that creates custom scroll effects using slivers. If the `primary` argument is true, the `controller` must be null."
     },
+    "SliverList.Builder": {
+        "prefix": "sliverListB",
+        "body": [
+            "SliverList.builder(",
+            "  itemCount: ${1:1},",
+            "  itemBuilder: (BuildContext context, int index) {",
+            "    return ${0:};",
+            "  },",
+            "),"
+        ],
+        "description": "Creates a sliver that places box children in a linear array created on demand."
+    },
+    "SliverGrid.Builder": {
+        "prefix": "sliverGridB",
+        "body": [
+            "SliverGrid.builder(",
+            "  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(",
+            "    crossAxisCount: ${1:2},",
+            "  ),",
+            "  itemCount: ${2:1},",
+            "  itemBuilder: (BuildContext context, int index) {",
+            "    return ${0:};",
+            "  },",
+            "),"
+        ],
+        "description": "Creates a sliver that places multiple box children in a 2D arrangement created on demand."
+    },
+    "Carousel View": {
+        "prefix": "carouselV",
+        "body": [
+            "CarouselView(",
+            "  itemExtent: ${1:200},",
+            "  children: <Widget>[",
+            "    ${0:}",
+            "  ],",
+            "),"
+        ],
+        "description": "Creates a Material Design scrollable carousel with fixed-extent items."
+    },
+    "Carousel View Weighted": {
+        "prefix": "carouselVW",
+        "body": [
+            "CarouselView.weighted(",
+            "  flexWeights: const <int>[${1:1, 7, 1}],",
+            "  children: <Widget>[",
+            "    ${0:}",
+            "  ],",
+            "),"
+        ],
+        "description": "Creates a Material Design scrollable carousel with dynamically weighted item sizes."
+    },
     "Stream Builder": {
         "prefix": "streamBldr",
         "body": [
@@ -213,13 +298,11 @@
             "  stream: ${1:stream},",
             "  initialData: ${2:initialData},",
             "  builder: (BuildContext context, AsyncSnapshot snapshot) {",
-            "    return Container(",
-            "      child: ${3:child},",
-            "    );",
+            "    return ${3:};",
             "  },",
             "),"
         ],
-        "description": "Creates a new `StreamBuilder` that builds itself based on the latest snapshot of interaction with the specified `stream`"
+        "description": "Creates a new `StreamBuilder` that builds itself based on the latest snapshot of interaction with the specified `stream`."
     },
     "Animated Builder": {
         "prefix": "animatedBldr",
@@ -238,7 +321,7 @@
         "prefix": "statefulBldr",
         "body": [
             "StatefulBuilder(",
-            "  builder: (BuildContext context, setState) {",
+            "  builder: (BuildContext context, StateSetter setState) {",
             "    return ${0:};",
             "  },",
             "),"
@@ -250,9 +333,7 @@
         "body": [
             "OrientationBuilder(",
             "  builder: (BuildContext context, Orientation orientation) {",
-            "    return Container(",
-            "      child: ${3:child},",
-            "    );",
+            "    return ${0:};",
             "  },",
             "),"
         ],
@@ -273,9 +354,11 @@
         "prefix": "singleChildSV",
         "body": [
             "SingleChildScrollView(",
-            "  controller: ${1:controller,}",
+            "  controller: ${1:controller},",
             "  child: Column(",
-            "    ${0:}",
+            "    children: <Widget>[",
+            "      ${0:}",
+            "    ],",
             "  ),",
             "),"
         ],
@@ -285,8 +368,8 @@
         "prefix": "futureBldr",
         "body": [
             "FutureBuilder(",
-            "  future: ${1:Future},",
-            "  initialData: ${2:InitialData},",
+            "  future: ${1:future},",
+            "  initialData: ${2:initialData},",
             "  builder: (BuildContext context, AsyncSnapshot snapshot) {",
             "    return ${3:};",
             "  },",
@@ -308,12 +391,19 @@
         "prefix": "inheritedW",
         "body": [
             "class ${1:Name} extends InheritedWidget {",
-            "  const ${1:Name}({super.key, required this.child}) : super(child: child);",
+            "  const ${1:Name}({",
+            "    super.key,",
+            "    required super.child,",
+            "  });",
             "",
-            "  final Widget child;",
-            "",
-            "  static ${1:Name}? of(BuildContext context) {",
+            "  static ${1:Name}? maybeOf(BuildContext context) {",
             "    return context.dependOnInheritedWidgetOfExactType<${1:Name}>();",
+            "  }",
+            "",
+            "  static ${1:Name} of(BuildContext context) {",
+            "    final ${1:Name}? result = maybeOf(context);",
+            "    assert(result != null, 'No ${1:Name} found in context');",
+            "    return result!;",
             "  }",
             "",
             "  @override",
@@ -324,15 +414,37 @@
         ],
         "description": "Class used to propagate information down the widget tree"
     },
+    "Inherited Notifier": {
+        "prefix": "inheritedN",
+        "body": [
+            "class ${1:Name} extends InheritedNotifier<${2:ChangeNotifier}> {",
+            "  const ${1:Name}({",
+            "    super.key,",
+            "    super.notifier,",
+            "    required super.child,",
+            "  });",
+            "",
+            "  static ${2:ChangeNotifier}? maybeOf(BuildContext context) {",
+            "    return context",
+            "        .dependOnInheritedWidgetOfExactType<${1:Name}>()",
+            "        ?.notifier;",
+            "  }",
+            "",
+            "  static ${2:ChangeNotifier} of(BuildContext context) {",
+            "    final ${2:ChangeNotifier}? result = maybeOf(context);",
+            "    assert(result != null, 'No ${1:Name} found in context');",
+            "    return result!;",
+            "  }",
+            "}"
+        ],
+        "description": "An inherited widget for a Listenable notifier, which updates its dependents when the notifier is triggered."
+    },
     "Mounted": {
         "prefix": "mounted",
         "body": [
-            "@override",
-            "bool get mounted {",
-            "  ${0:}",
-            "}"
+            "if (!mounted) return;"
         ],
-        "description": "Whether this State object is currently in a tree."
+        "description": "Guard check for whether this State object is currently in a tree (e.g. after an async gap)."
     },
     "Sink": {
         "prefix": "snk",
@@ -356,15 +468,15 @@
             "Stream<${1:type}> get ${2:name} => _${2:name}Subject.stream;",
             "final _${2:name}Subject = BehaviorSubject<${1:type}>();"
         ],
-        "description": "A BehaviorSubject is also a broadcast StreamController which returns an Observable rather than a Stream."
+        "description": "A BehaviorSubject is a broadcast StreamController that captures the latest item and emits it as the first item to any new listener."
     },
     "toString": {
         "prefix": "toStr",
         "body": [
             "@override",
-            "String toString() => ${1:toString}"
+            "String toString() => ${1:''};"
         ],
-        "description": "Returns a string representation of this object."
+        "description": "Returns a string representation of this Dart object."
     },
     "debugPrint": {
         "prefix": "debugP",
@@ -390,8 +502,8 @@
     },
     "app_localizations Package": {
         "prefix": "importAL",
-        "body": "import 'package:flutter_gen/gen_l10n/app_localizations.dart';",
-        "description": "Import app_localizations package"
+        "body": "import '${1:l10n}/app_localizations.dart';",
+        "description": "Import generated app_localizations file"
     },
     "Material App": {
         "prefix": "mateapp",
@@ -452,11 +564,11 @@
     "Tween Animation Builder": {
         "prefix": "tweenAnimationBuilder",
         "body": [
-            "TweenAnimationBuilder(",
-            "  duration: ${1:const Duration(),}",
-            "  tween: ${2:Tween(),}",
-            "  builder: (BuildContext context, ${3:dynamic} value, Widget? child) {",
-            "    return ${4:Container();}",
+            "TweenAnimationBuilder<${1:double}>(",
+            "  duration: const Duration(milliseconds: ${2:300}),",
+            "  tween: Tween<${1:double}>(begin: ${3:0}, end: ${4:1}),",
+            "  builder: (BuildContext context, ${1:double} value, Widget? child) {",
+            "    return ${0:};",
             "  },",
             "),"
         ],
@@ -465,10 +577,10 @@
     "Value Listenable Builder": {
         "prefix": "valueListenableBuilder",
         "body": [
-            "ValueListenableBuilder(",
-            "  valueListenable: ${1: null},",
-            "  builder: (BuildContext context, ${2:dynamic} value, Widget? child) {",
-            "    return ${3: Container();}",
+            "ValueListenableBuilder<${1:Type}>(",
+            "  valueListenable: ${2:valueListenable},",
+            "  builder: (BuildContext context, ${1:Type} value, Widget? child) {",
+            "    return ${0:};",
             "  },",
             "),"
         ],
@@ -478,8 +590,10 @@
         "prefix": "f-test",
         "body": [
             "test(",
-            "  \"${1:test description}\",",
-            "  () {},",
+            "  '${1:test description}',",
+            "  () {",
+            "    ${0:}",
+            "  },",
             ");"
         ],
         "description": "Create a test function"
@@ -488,8 +602,10 @@
         "prefix": "f-group",
         "body": [
             "group(",
-            "  \"${1:group description}\",",
-            "  () {},",
+            "  '${1:group description}',",
+            "  () {",
+            "    ${0:}",
+            "  },",
             ");"
         ],
         "description": "Create a group test function"
@@ -498,8 +614,10 @@
         "prefix": "f-testWidgets",
         "body": [
             "testWidgets(",
-            "  \"${1:test description}\",",
-            "  (WidgetTester tester) async {},",
+            "  '${1:test description}',",
+            "  (WidgetTester tester) async {",
+            "    ${0:}",
+            "  },",
             ");"
         ],
         "description": "Create a testWidgets function"
